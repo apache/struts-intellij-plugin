@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [263.19043.1] - 2026-12-18
+
 ### Added
 
 - Support the published Struts 6.5 and 7.5 configuration DTDs, including `<package final>` and `extension`, `<scoped-constant>`, and `<action http-method>` ([#147](https://github.com/apache/struts-intellij-plugin/issues/147))
@@ -178,7 +180,8 @@
 - Dependencies - upgrade `org.jetbrains.kotlinx.kover` to `0.8.3`
 - Dependencies - upgrade `org.jetbrains.qodana` to `2024.1.9`
 
-[Unreleased]: https://github.com/apache/struts-intellij-plugin//compare/v262.19039.1...HEAD
+[Unreleased]: https://github.com/apache/struts-intellij-plugin//compare/v263.19043.1...HEAD
+[263.19043.1]: https://github.com/apache/struts-intellij-plugin//compare/v262.19039.1...v263.19043.1
 [262.19039.1]: https://github.com/apache/struts-intellij-plugin//compare/v261.19027.1...v262.19039.1
 [261.19027.1]: https://github.com/apache/struts-intellij-plugin//compare/v261.19017.1...v261.19027.1
 [261.19017.1]: https://github.com/apache/struts-intellij-plugin//compare/v252.18978.1...v261.19017.1
