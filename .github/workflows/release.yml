@@ -147,6 +147,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CHANGELOG: ${{ steps.properties.outputs.changelog }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: |
           VERSION="${{ steps.properties.outputs.version }}"
           NEW_VERSION="${{ steps.bump.outputs.new_version }}"
@@ -157,8 +158,19 @@ jobs:
           git config user.email "action@github.com"
           git config user.name "GitHub Action"
 
-          git checkout -b $BRANCH
           git commit -am "Post-release $VERSION: changelog + bump to $NEW_VERSION"
+          POST_RELEASE_COMMIT="$(git rev-parse HEAD)"
+
+          # Branch from main, not from the release tag: GITHUB_TOKEN may not push a
+          # branch whose workflow files differ from main's, which they do whenever
+          # main changed .github/workflows after the tag.
+          git fetch origin main
+          if ! git diff --quiet "$RELEASE_TAG" origin/main -- CHANGELOG.md gradle.properties; then
+            echo "::error::main changed CHANGELOG.md or gradle.properties after $RELEASE_TAG. The plugin is already published; open the post-release PR by hand from main: move the $VERSION entries out of [Unreleased] (keep entries added after the tag there) and set pluginVersion = $NEW_VERSION."
+            exit 1
+          fi
+          git checkout -b $BRANCH origin/main
+          git cherry-pick "$POST_RELEASE_COMMIT"
           git push --set-upstream origin $BRANCH
 
           gh pr create \
